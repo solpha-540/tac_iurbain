@@ -7,7 +7,7 @@ import WorkspacePage from "../../../../components/urbain/WorkspacePage"
 
 const columns = [
   { name: "Code", selector: "code", sortable: true },
-  { name: "Libellé", selector: "libelle", sortable: true },
+  { name: "Libellé", selector: "libelle", sortable: true },       
   { name: "Statut", selector: "status", sortable: true }
 ]
 

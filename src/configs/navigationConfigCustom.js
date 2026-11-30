@@ -27,6 +27,14 @@ export const agencyNavigation = [
     icon: <Icon.Truck size={20} />,
     permissions: [AGENCY_MANAGER],
     navLink: "/soutes"
+  },
+  {
+    id: "manifestes",
+    title: "Manifestes",
+    type: "item",
+    icon: <Icon.Clipboard size={20} />,
+    permissions: [AGENCY_MANAGER],
+    navLink: "/manifestes"
   }
 ]
 

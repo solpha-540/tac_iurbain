@@ -14,6 +14,7 @@ import { ContextLayout } from "./utility/context/Layout"
 const analyticsDashboard = lazy(() =>
   import("./views/dashboard/analytics/AnalyticsDashboard")
 )
+const ManifestInterurbain = lazy(() => import("./views/dashboard/urbain/entity/manifestInterurbain"))
 const Soutes = lazy(() => import("./views/dashboard/urbain/entity/soutes"))
 const AgencyHome = lazy(() => import("./views/dashboard/urbain/AgencyHome"))
 const Province = lazy(() =>
@@ -284,6 +285,7 @@ class AppRouter extends React.Component {
           <AppRoute exact path="/accueil-agence" component={AgencyHome} agencyOnly />
           <AppRoute exact path="/prixcargo" component={PrixCargo} agencyOnly />
           <AppRoute exact path="/soutes" component={Soutes} agencyOnly />
+          <AppRoute exact path="/manifestes" component={ManifestInterurbain} agencyOnly />
           <AppRoute exact path="/services" component={Service} />
           <AppRoute exact path="/colis" component={TypeColis} />
           <AppRoute exact path="/reservations" component={Booking} />
