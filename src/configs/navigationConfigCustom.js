@@ -144,6 +144,22 @@ const navigationConfigCustom = [
     icon: <Icon.CreditCard size={20} />,
     children: [
       {
+        id: "manifestes-admin",
+        title: "Manifestes",
+        type: "item",
+        icon: <Icon.Clipboard size={12} />,
+        permissions: ["admin"],
+        navLink: "/manifestes"
+      },
+      {
+        id: "soutes-admin",
+        title: "Soutes",
+        type: "item",
+        icon: <Icon.Truck size={12} />,
+        permissions: ["admin"],
+        navLink: "/soutes"
+      },
+      {
         id: "ligne-list",
         title: "Lignes",
         type: "item",

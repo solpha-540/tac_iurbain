@@ -226,14 +226,15 @@ const accessControl = lazy(() =>
   import("./extensions/access-control/AccessControl")
 )
 // Set Layout and Component Using App Route
-const RouteConfig = ({ component: Component, fullLayout, user, agencyOnly, ...rest }) => (
+const RouteConfig = ({ component: Component, fullLayout, user, agencyOnly, allowedRoles, ...rest }) => (
   <Route
     {...rest}
     render={props => {
       if (!fullLayout) {
         if (!getUrbainToken()) return <Redirect to="/pages/login" />
+        if (allowedRoles && !allowedRoles.includes(user)) return <Redirect to="/misc/not-authorized" />
         if (agencyOnly && user !== AGENCY_MANAGER) return <Redirect to="/misc/not-authorized" />
-        if (user === AGENCY_MANAGER && !agencyOnly) return <Redirect to="/accueil-agence" />
+        if (user === AGENCY_MANAGER && !agencyOnly && !allowedRoles) return <Redirect to="/accueil-agence" />
         if (!["admin", "editor", AGENCY_MANAGER].includes(user)) return <Redirect to="/misc/not-authorized" />
       }
       return (
@@ -284,8 +285,8 @@ class AppRouter extends React.Component {
           <AppRoute exact path="/prixlignes" component={PrixLigne} />
           <AppRoute exact path="/accueil-agence" component={AgencyHome} agencyOnly />
           <AppRoute exact path="/prixcargo" component={PrixCargo} agencyOnly />
-          <AppRoute exact path="/soutes" component={Soutes} agencyOnly />
-          <AppRoute exact path="/manifestes" component={ManifestInterurbain} agencyOnly />
+          <AppRoute exact path="/soutes" component={Soutes} allowedRoles={["admin", AGENCY_MANAGER]} />
+          <AppRoute exact path="/manifestes" component={ManifestInterurbain} allowedRoles={["admin", AGENCY_MANAGER]} />
           <AppRoute exact path="/services" component={Service} />
           <AppRoute exact path="/colis" component={TypeColis} />
           <AppRoute exact path="/reservations" component={Booking} />

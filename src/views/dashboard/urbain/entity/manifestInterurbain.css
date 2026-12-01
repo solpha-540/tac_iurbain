@@ -1,0 +1,72 @@
+.travel-manifest {
+  background: #fff;
+  color: #20242a;
+  border: 1px solid #60656b;
+}
+
+.travel-manifest__header {
+  padding: 1.25rem;
+}
+
+.travel-manifest__brand {
+  width: fit-content;
+  text-align: center;
+  font-size: .8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.travel-manifest__brand img {
+  display: block;
+  width: 128px;
+  max-width: 100%;
+  max-height: 76px;
+  object-fit: contain;
+  margin: 0 auto .5rem;
+}
+
+.travel-manifest__title {
+  margin: .75rem 0;
+  text-align: center;
+  text-transform: uppercase;
+  color: inherit;
+}
+
+.travel-manifest__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .5rem 2rem;
+  margin: 0;
+}
+
+.travel-manifest__meta div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.travel-manifest__meta dd {
+  margin: 0;
+  min-width: 7rem;
+  border-bottom: 1px dotted #60656b;
+}
+
+.travel-manifest .travel-manifest__table {
+  min-width: 880px;
+  margin: 0;
+  color: inherit;
+}
+
+.travel-manifest .travel-manifest__table th,
+.travel-manifest .travel-manifest__table td {
+  border: 1px solid #60656b;
+  padding: .55rem .65rem;
+  vertical-align: middle;
+}
+
+.travel-manifest .travel-manifest__table thead th {
+  background: #f1f2f3;
+  color: #20242a;
+  white-space: nowrap;
+}

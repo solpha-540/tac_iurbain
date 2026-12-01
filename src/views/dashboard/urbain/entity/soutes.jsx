@@ -1,4 +1,6 @@
 import React, { useState } from "react"
+import { useSelector } from "react-redux"
+import { AGENCY_MANAGER } from "../../../../services/auth/roles"
 import { Alert, Button, Card, CardBody, Form, FormGroup, Input, Label, Spinner } from "reactstrap"
 import { BusProvider, useBuses } from "../../../../contexts/busContext"
 import { SoutesProvider, useSoutes } from "../../../../contexts/soutesContext"
@@ -67,6 +69,7 @@ const BusSoutes = () => {
 }
 
 const SoutesWorkspace = () => {
+  const role = useSelector(state => state.auth.login.userRole)
   const { buses, loading, error, fetchBuses } = useBuses()
   const [selectedBus, setSelectedBus] = useState("")
   const interurbainBuses = buses.filter(bus =>
@@ -79,7 +82,7 @@ const SoutesWorkspace = () => {
       title="Soutes"
       description="Consultez et créez les soutes des bus interurbains."
       category="Transport"
-      links={[{ label: "Accueil", to: "/accueil-agence" }]}
+      links={[{ label: "Accueil", to: role === AGENCY_MANAGER ? "/accueil-agence" : "/dashboard" }]}
     >
       <Card>
         <CardBody>

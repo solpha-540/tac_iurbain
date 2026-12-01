@@ -9,6 +9,22 @@ const horizontalMenuConfig = [
     icon: <Icon.Home size={16} />,
     children: [
       {
+        id: "manifestes-admin",
+        title: "Manifestes",
+        type: "item",
+        icon: <Icon.Clipboard size={12} />,
+        permissions: ["admin"],
+        navLink: "/manifestes"
+      },
+      {
+        id: "soutes-admin",
+        title: "Soutes",
+        type: "item",
+        icon: <Icon.Truck size={12} />,
+        navLink: "/soutes",
+        permissions: ["admin"]
+      },
+      {
         id: "analyticsDash",
         title: "Analytics",
         type: "item",
