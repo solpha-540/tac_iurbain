@@ -14,6 +14,7 @@ import { ContextLayout } from "./utility/context/Layout"
 const analyticsDashboard = lazy(() =>
   import("./views/dashboard/analytics/AnalyticsDashboard")
 )
+const ListVoyage = lazy(() => import("./views/dashboard/urbain/entity/listVoyage"))
 const ManifestInterurbain = lazy(() => import("./views/dashboard/urbain/entity/manifestInterurbain"))
 const Soutes = lazy(() => import("./views/dashboard/urbain/entity/soutes"))
 const AgencyHome = lazy(() => import("./views/dashboard/urbain/AgencyHome"))
@@ -287,6 +288,7 @@ class AppRouter extends React.Component {
           <AppRoute exact path="/prixcargo" component={PrixCargo} agencyOnly />
           <AppRoute exact path="/soutes" component={Soutes} allowedRoles={["admin", AGENCY_MANAGER]} />
           <AppRoute exact path="/manifestes" component={ManifestInterurbain} allowedRoles={["admin", AGENCY_MANAGER]} />
+          <AppRoute exact path="/voyages-interurbains" component={ListVoyage} allowedRoles={["admin", AGENCY_MANAGER]} />
           <AppRoute exact path="/services" component={Service} />
           <AppRoute exact path="/colis" component={TypeColis} />
           <AppRoute exact path="/reservations" component={Booking} />

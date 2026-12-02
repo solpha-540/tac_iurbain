@@ -9,6 +9,14 @@ const horizontalMenuConfig = [
     icon: <Icon.Home size={16} />,
     children: [
       {
+        id: "voyages-interurbains-admin",
+        title: "Voyages interurbains",
+        type: "item",
+        icon: <Icon.Navigation size={12} />,
+        navLink: "/voyages-interurbains",
+        permissions: ["admin"]
+      },
+      {
         id: "manifestes-admin",
         title: "Manifestes",
         type: "item",

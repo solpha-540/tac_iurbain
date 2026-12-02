@@ -36,6 +36,15 @@ export const agencyNavigation = [
     permissions: [AGENCY_MANAGER],
     navLink: "/manifestes"
   }
+  ,
+  {
+    id: "voyages-interurbains",
+    title: "Voyages",
+    type: "item",
+    icon: <Icon.Navigation size={20} />,
+    permissions: [AGENCY_MANAGER],
+    navLink: "/voyages-interurbains"
+  }
 ]
 
 const permissions = ["admin", "editor"]
@@ -143,6 +152,14 @@ const navigationConfigCustom = [
     type: "collapse",
     icon: <Icon.CreditCard size={20} />,
     children: [
+        {
+        id: "voyages-interurbains-admin",
+        title: "Voyages interurbains",
+        type: "item",
+        icon: <Icon.Navigation size={12} />,
+        permissions: ["admin"],
+        navLink: "/voyages-interurbains"
+      },
       {
         id: "manifestes-admin",
         title: "Manifestes",
